@@ -1,0 +1,8 @@
+{
+  "block.minimes.mini_block": "Mini Block",
+  "item.minimes.mini_block": "Mini Block",
+  "item.minimes.mini_chisel": "Mini Chisel",
+  "item.minimes.mini_chisel.mode": "Chisel mode: %s",
+  "item.minimes.mini_chisel.mode.add": "Add",
+  "item.minimes.mini_chisel.mode.remove": "Remove"
+}
