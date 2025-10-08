@@ -33,6 +33,9 @@ public final class S2CDeltaRemove {
             buf.writeVarInt(index);
         }
         for (ServerPlayerEntity player : PlayerLookup.tracking(world, pos)) {
+            if (player == source) {
+                continue;
+            }
             ServerPlayNetworking.send(player, CHANNEL, buf.copy());
         }
         if (source != null) {

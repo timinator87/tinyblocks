@@ -42,6 +42,9 @@ public final class S2CDeltaAdd {
             buf.writeVarInt(value);
         }
         for (ServerPlayerEntity player : PlayerLookup.tracking(world, pos)) {
+            if (player == source) {
+                continue;
+            }
             ServerPlayNetworking.send(player, CHANNEL, buf.copy());
         }
         if (source != null) {

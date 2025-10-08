@@ -28,6 +28,9 @@ public final class S2CSetAllTiles {
         buf.writeBlockPos(pos);
         buf.writeNbt(nbt);
         for (ServerPlayerEntity player : PlayerLookup.tracking(world, pos)) {
+            if (player == source) {
+                continue;
+            }
             ServerPlayNetworking.send(player, CHANNEL, buf.copy());
         }
         if (source != null) {
