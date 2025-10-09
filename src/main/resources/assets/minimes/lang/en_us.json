@@ -1,0 +1,8 @@
+{
+  "block.minimes.minimes_block": "MiniMes Block",
+  "item.minimes.mini_hammer": "Mini Hammer",
+  "item.minimes.mini_chisel": "Mini Chisel",
+  "item.minimes.mini_wrench": "Mini Wrench",
+  "itemGroup.minimes.main": "MiniMes",
+  "item.minimes.mini_wrench.inspect": "%s MiniMes boxes"
+}
