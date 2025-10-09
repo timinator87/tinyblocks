@@ -8,6 +8,7 @@ import com.minimes.grid.MiniMesGridSettings;
 import com.minimes.registry.MiniMesBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemUsageContext;
@@ -42,19 +43,21 @@ public class MiniHammerItem extends Item {
 
         int grid = MiniMesGridSettings.DEFAULT.defaultSize();
         BlockState miniState = MiniMesBlocks.MINIMES_BLOCK.getDefaultState().with(MiniMesBlock.GRID, grid);
+        BlockEntity originalBlockEntity = world.getBlockEntity(pos);
+
+        PlayerEntity player = context.getPlayer();
+        ServerWorld serverWorld = world instanceof ServerWorld sw ? sw : null;
+
         if (!world.setBlockState(pos, miniState, Block.NOTIFY_ALL)) {
             return ActionResult.PASS;
         }
 
-        if (world.getBlockEntity(pos) instanceof MiniMesBlockEntity minimes) {
-            minimes.replaceTiles(List.of(MiniMesTile.fullCube(state, MiniMesColor.WHITE, grid)), new Vec3i(grid, grid, grid));
+        if (serverWorld != null && player != null && !player.isCreative()) {
+            Block.dropStacks(state, serverWorld, pos, originalBlockEntity, player, context.getStack());
         }
 
-        if (world instanceof ServerWorld serverWorld) {
-            PlayerEntity player = context.getPlayer();
-            if (player != null && !player.isCreative()) {
-                Block.dropStacks(state, serverWorld, pos, null, player, context.getStack());
-            }
+        if (world.getBlockEntity(pos) instanceof MiniMesBlockEntity minimes) {
+            minimes.replaceTiles(List.of(MiniMesTile.fullCube(state, MiniMesColor.WHITE, grid)), new Vec3i(grid, grid, grid));
         }
 
         return ActionResult.SUCCESS;
