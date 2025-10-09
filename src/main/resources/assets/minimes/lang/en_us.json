@@ -1,0 +1,5 @@
+{
+  "block.minimes.minimes_block": "MiniMes Block",
+  "item.minimes.minimes_block": "MiniMes Block",
+  "message.minimes.contents": "MiniMes tiles: %s (grid %s)"
+}
